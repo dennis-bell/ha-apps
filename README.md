@@ -8,7 +8,7 @@ Index van eigen apps voor Home Assistant. Home Assistant leest hier welke apps e
 
 | App | Wat het is |
 |---|---|
-| Analytics | Toegangstest zonder data |
+| Analytics | Bewaart gekozen metingen langer dan Home Assistant zelf |
 
 ## Toevoegen in Home Assistant
 
@@ -24,8 +24,8 @@ Zonder `/` of `.git` erachter: Home Assistant [leidt de app-ID af van de URL](ht
 De versie hier mag pas omhoog als het image bestaat. Anders biedt Home Assistant een update aan die niet te downloaden is.
 
 1. Merge de nieuwe versie in de privérepo en wacht tot het image gepubliceerd is.
-2. Open hier een PR met dezelfde `config.yaml` en een regel in `CHANGELOG.md`.
-3. Draai in de privérepo de workflow **Index** op de branch van die PR. Die controleert of het image bestaat en of de configuratie gelijk is.
+2. Open hier een PR met dezelfde `config.yaml`, `DOCS.md` en `CHANGELOG.md`, letterlijk gekopieerd uit `analytics/` in de privérepo.
+3. Draai in de privérepo de workflow **Index** op de branch van die PR. Die controleert of het image bestaat en of die drie bestanden gelijk zijn.
 4. Merge na akkoord van de eigenaar.
 
 Wijzigingen gaan altijd via een PR. Zet hier nooit tokens, adressen of gegevens van het huis neer.
