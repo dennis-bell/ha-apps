@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Vult aan met wat Home Assistant nog weet: elke wijziging uit de historie (standaard ongeveer een week), en daarvoor uurstatistiek, zo ver als die teruggaat.
+- Stond de app stil, dan haalt hij de gemiste wijzigingen alsnog op. Wat Home Assistant niet weet, blijft onbekend.
+- Dit loopt rustig op de achtergrond. De statuspagina toont de voortgang, en per reeks de oudste datum.
+- De database wordt bij de eerste start omgezet. Terug naar 0.2.0 kan alleen met de back-up van vóór deze update.
+
 ## 0.2.0
 
 - Verzamelt batterij, linkkwaliteit en "laatst gezien", en alles met het label `analytics`.
