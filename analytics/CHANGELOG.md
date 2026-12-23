@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- **Maak na deze update één back-up terwijl de app draait.** Een back-up zonder kopie terugzetten wist de huidige metingen en snoozes.
+- De app stopt niet meer tijdens een back-up. Vooraf maakt hij een nagekeken kopie van de database; alleen die gaat mee.
+- Na terugzetten pakt de app die kopie vanzelf op. Een database die er al is, wordt nooit overschreven.
+- Een beschadigde database wordt herkend en gemeld. De app verandert er dan niets meer aan.
+- Home Assistant kan met een sleutel lezen of alles goed gaat: laatste meting, back-up, verdichten en opruimen. Zonder sleutel staat dit uit. Zie de documentatie.
+- Een mislukte back-up staat ook op de pagina.
+
 ## 0.5.0
 
 - Snooze: zet een aandachtspunt stil met de knop naast het apparaat of op de detailpagina. 48 uur, 1 week of permanent.
