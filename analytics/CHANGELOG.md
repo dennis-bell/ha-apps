@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- Snooze: zet een aandachtspunt stil met de knop naast het apparaat of op de detailpagina. 48 uur, 1 week of permanent.
+- Een snooze geldt per apparaat en per reden. Komt er een andere reden bij, dan vraagt het apparaat gewoon weer aandacht.
+- Nieuw filter "Snooze": wat is stil, tot wanneer, en ongedaan maken. Ook voor apparaten die niet meer in de lijst staan.
+- Na afloop komt een aandachtspunt vanzelf terug als het nog speelt.
+- De app verandert nog steeds niets in Home Assistant; een snooze staat alleen in de eigen opslag.
+- De database wordt bij de eerste start omgezet. Terug naar een oudere versie kan alleen met de back-up van vóór deze update.
+
 ## 0.4.0
 
 - Nieuwe pagina: één regel per apparaat, met batterij, signaal, laatst gezien en je eigen metingen bij elkaar.
