@@ -21,6 +21,19 @@ Elke regel is een apparaat met al zijn metingen. Een entiteit zonder apparaat, z
 - Heeft een apparaat meer batterijen, dan staat de laagste in de kolom en telt die bij het sorteren. De andere staan erbij onder hun eigen naam. Voor signaal en laatst gezien geldt hetzelfde.
 - Geeft een bijna lege batterij geen waarde meer, dan blijft de laatste stand in de reden staan.
 
+**Snoozen**
+
+Tik op de knop met zZ naast een apparaat, of op "Snooze" op de detailpagina. Wat nu speelt staat al aangevinkt. Een tik op 48 uur, 1 week of Permanent slaat meteen op.
+
+- Een snooze geldt voor één apparaat en de gekozen redenen: batterij, zwak signaal, niet gezien of geen waarde. "Niet bereikbaar" valt onder geen waarde. Heeft een apparaat meer batterijen, dan geldt hij voor allemaal.
+- Speelt er nog een andere reden, dan blijft het apparaat bij "Aandacht" staan, met alleen die reden.
+- Een snooze blijft stil tot hij afloopt, ook als het erger wordt. Een lage batterij die bijna leeg raakt, zie je dan dus niet bij "Aandacht".
+- Na afloop komt het aandachtspunt terug als het nog speelt.
+- 48 uur is altijd 48 uur, en 1 week 7 × 24 uur, ook als de klok wordt verzet.
+- **Het filter "Snooze"** toont elk apparaat met een snooze, met "Ongedaan maken" erbij. Een apparaat met nog een andere reden staat ook bij "Aandacht". "Nu in orde" betekent dat het probleem weg is, dus misschien kan de snooze weg. "Nu niet bekend" betekent dat er geen waarde is om dat aan te zien.
+- Kies je opnieuw een duur voor dezelfde reden, dan vervangt die de oude. "Ongedaan maken" haalt de snooze daarna helemaal weg; de oude komt niet terug.
+- Hernoemen of een andere ruimte verandert niets aan een snooze. Krijgt een apparaat na opnieuw koppelen een nieuw id in Home Assistant, dan geldt de snooze niet meer.
+
 **Apparaten zonder naam**
 
 Heet een apparaat alleen `0x…`, dan heeft het nog geen naam. Het staat dan onderaan, met merk en type. Een naam geven: Instellingen → Apparaten en diensten → Apparaten → kies het apparaat → potlood. Kies daar ook een ruimte; dan kun je erop filteren. De pagina neemt het binnen een minuut over.
@@ -72,7 +85,7 @@ Ook na stilstand van de app worden de gemiste wijzigingen opgehaald. De eerste k
 
 ## Rechten
 
-De app krijgt toegang tot Home Assistant met beheerdersrechten; minder kan niet. De code kan alleen leesberichten sturen. Er gaat niets naar buiten.
+De app krijgt toegang tot Home Assistant met beheerdersrechten; minder kan niet. De code kan alleen leesberichten sturen. Een snooze staat alleen in de eigen opslag van de app; Home Assistant merkt er niets van. Er gaat niets naar buiten.
 
 ## Opslag en back-up
 
