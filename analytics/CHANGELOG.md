@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Nieuwe pagina: één regel per apparaat, met batterij, signaal, laatst gezien en je eigen metingen bij elkaar.
+- Wat aandacht vraagt staat bovenaan, met de reden erbij. Zoeken, filteren op ruimte en anders sorteren kan ook.
+- Tik op een apparaat voor grafieken van 24 uur tot alles. Tijd zonder gegevens blijft zichtbaar leeg.
+- Apparaten zonder naam in Home Assistant staan apart onderaan.
+- De cijfers over het verzamelen staan nu onderaan, onder Status.
+- De database wordt bij de eerste start omgezet. Terug naar een oudere versie kan alleen met de back-up van vóór deze update.
+
 ## 0.3.0
 
 - Vult aan met wat Home Assistant nog weet: elke wijziging uit de historie (standaard ongeveer een week), en daarvoor uurstatistiek, zo ver als die teruggaat.

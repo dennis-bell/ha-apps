@@ -2,6 +2,36 @@
 
 Bewaart gekozen metingen langer dan Home Assistant zelf. De pagina is er alleen voor beheerders.
 
+## De pagina
+
+Elke regel is een apparaat met al zijn metingen. Een entiteit zonder apparaat, zoals een helper, heeft een eigen regel. Tik op een regel voor de grafieken.
+
+**Wat aandacht vraagt**
+
+| Reden | Wanneer |
+|---|---|
+| Batterij laag | 15 % of minder |
+| Batterij bijna leeg | 5 % of minder |
+| Niet gezien | Langer dan 25 uur geen bericht. Sommige sensoren melden zich maar eens per dag; Zigbee2MQTT gebruikt voor batterijapparaten dezelfde grens. |
+| Zwak signaal | Lager dan 40, op een schaal tot 255 |
+| Geen waarde of niet bereikbaar | Langer dan een uur. Korter heet "Wacht op een waarde", want na een herstart van Home Assistant is dat normaal. |
+
+- "Niet gezien" werkt alleen als de entiteit "Last seen" aanstaat. Zigbee2MQTT zet die bij veel apparaten standaard uit. Zet hem aan in Home Assistant, dan volgt de app hem vanzelf.
+- Is de app zelf niet verbonden, of kan hij niets opslaan, dan telt de tijd tot het moment waarop dat nog wel lukte. Zo lijkt niet elk apparaat ineens stil.
+- Heeft een apparaat meer batterijen, dan staat de laagste in de kolom en telt die bij het sorteren. De andere staan erbij onder hun eigen naam. Voor signaal en laatst gezien geldt hetzelfde.
+- Geeft een bijna lege batterij geen waarde meer, dan blijft de laatste stand in de reden staan.
+
+**Apparaten zonder naam**
+
+Heet een apparaat alleen `0x…`, dan heeft het nog geen naam. Het staat dan onderaan, met merk en type. Een naam geven: Instellingen → Apparaten en diensten → Apparaten → kies het apparaat → potlood. Kies daar ook een ruimte; dan kun je erop filteren. De pagina neemt het binnen een minuut over.
+
+**Grafieken**
+
+- De lijn is de waarde of het gemiddelde. Het vlak eromheen loopt van laagste tot hoogste.
+- Gearceerd is onbekend: niet beschikbaar, of de app keek niet mee of kon niets opslaan. De grafiek loopt altijd door tot nu.
+- Een lichte lijn betekent dat van die tijd maar een deel bekend is.
+- Bij "Laatst gezien" zie je hoeveel uur het stil was. Een hoge punt is een lange stilte. Van oudere tijd bewaart de app per uur of dag alleen het eerste en laatste bericht. "Langste stilte" kan dan te laag zijn; dat staat erbij.
+
 ## Wat wordt bewaard
 
 - **Altijd:** batterijpercentages, en van Zigbee2MQTT de linkkwaliteit en "laatst gezien".
@@ -29,7 +59,7 @@ De app begint niet leeg. Voor elke nieuwe reeks haalt hij op de achtergrond op w
 1. **Historie:** elke wijziging van de laatste dagen.
 2. **Uurstatistiek** van vóór die tijd: minimum, gemiddelde en maximum. Ouder dan 2 jaar blijven alleen dagwaarden over.
 
-Ook na stilstand van de app worden de gemiste wijzigingen opgehaald. De eerste keer duurt het ongeveer een kwartier tot een half uur. Fouten hierbij maken de status niet "Let op". De app probeert het later opnieuw, en na acht fouten zonder vooruitgang pas een dag later. De statuspagina toont dat; de app herstarten probeert het meteen.
+Ook na stilstand van de app worden de gemiste wijzigingen opgehaald. De eerste keer duurt het ongeveer een kwartier tot een half uur. Fouten hierbij maken de status niet "Let op". De app probeert het later opnieuw, en na acht fouten zonder vooruitgang pas een dag later. Dat staat onder Status; de app herstarten probeert het meteen.
 
 **Goed om te weten**
 
@@ -52,4 +82,4 @@ De app krijgt toegang tot Home Assistant met beheerdersrechten; minder kan niet.
 
 ## Als er "Let op" staat
 
-De app probeert het zelf opnieuw. De laatste fout staat bovenaan de pagina. Is de schijf bijna vol (minder dan 500 MB vrij), dan stopt alleen het wegschrijven. Wijzigingen wachten in het geheugen, tot 100.000 stuks. Wat daar niet bij past, wordt onbekend.
+De app probeert het zelf opnieuw. De laatste fout staat dan bovenaan de pagina. Is de schijf bijna vol (minder dan 500 MB vrij), dan stopt alleen het wegschrijven. Wijzigingen wachten in het geheugen, tot 100.000 stuks. Wat daar niet bij past, wordt onbekend.
