@@ -1,6 +1,6 @@
 # https://contributors.home-assistant.io/apps/reference/configuration/
 name: "Analytics"
-version: "0.5.0"
+version: "0.6.0"
 slug: "analytics"
 description: "Bewaart gekozen metingen langer dan Home Assistant zelf"
 arch:
@@ -11,8 +11,13 @@ homeassistant: "2026.12.0"
 homeassistant_api: true
 ingress: true
 panel_icon: "mdi:chart-line"
-# De app stopt tijdens een back-up, zodat de database heel in de back-up komt.
-backup: cold
+# Vooraf een nagekeken kopie; het bestand waar de app in schrijft blijft buiten de back-up.
+backup_pre: "python3 /app/backup.py"
+backup_exclude:
+  - "analytics.db*"
+schema:
+  # Sleutel waarmee Home Assistant zelf /health mag lezen. Leeg is uit.
+  read_key: "password?"
 # Bewust weggelaten, want dit zijn de standaardwaarden en de linter keurt
-# herhaling af: ingress_port 8099, panel_admin true (alleen beheerders), init true,
+# herhaling af: backup hot, ingress_port 8099, panel_admin true (alleen beheerders), init true,
 # geen ports, geen hassio_api, geen privileged.
